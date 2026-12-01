@@ -23,7 +23,7 @@
   {
    "path": "index.html",
    "size": 5453,
-   "sha256": "1CEFDF460C175D4C15451ED82A9A1F91A5F1A04C52EC943F0FC766330BF675D2",
+   "sha256": "A650A3D48AB8AB44BA43F760E3354DCCD428F2A31B313488D47718BA73A85750",
    "chunks": []
   },
   {
@@ -40,8 +40,8 @@
   },
   {
    "path": "index.pck",
-   "size": 162120048,
-   "sha256": "12B3A76E678C62B5EDA84766545B6B9450733BD91787A4B87B94281712F56381",
+   "size": 183516456,
+   "sha256": "6F51B9C9028BB4F43B03AEC3928C1AC3B49B78D47C27EC0B61A7B823DC7000BF",
    "chunks": [
     "index.pck.part01",
     "index.pck.part02"
@@ -57,6 +57,12 @@
    "path": "index.wasm",
    "size": 39509339,
    "sha256": "7EDA98958EB09135A1ACB54A4323A00B1A55AF1997F15FA1CDC2B93E3DF46656",
+   "chunks": []
+  },
+  {
+   "path": "join/index.html",
+   "size": 2861,
+   "sha256": "38690DB3668BBBE534DC1CE79A459133BE53E43DF3225D33CFEA2FE5F50F5766",
    "chunks": []
   }
  ]

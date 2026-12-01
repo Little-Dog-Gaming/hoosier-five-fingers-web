@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Hoosier Five Fingers — joining a room</title>
+<!--
+  The address a shared invitation uses: /join/?invite=CODE.SECRET
+
+  It exists so one link behaves the same everywhere - a phone camera, a copy and
+  paste, a bookmark, a refresh, and (in a later phase) an app link - and so the
+  credential is never a fragment or a path segment that a server or a log would
+  keep. This page carries the invitation straight into the game and replaces
+  itself in the history, so "back" does not land on it again.
+
+  The forward target is built with URL and URLSearchParams, never by gluing
+  strings into HTML: a URL concatenated inside an HTML context is how `&`
+  becomes `&amp;`, and the phone that eats that arrives with no invitation.
+-->
+<style>
+  html, body { margin: 0; height: 100%; background: #08150f; color: #f4e7c3;
+               font-family: Georgia, "Times New Roman", serif; }
+  main { display: flex; align-items: center; justify-content: center; height: 100%; }
+  p { max-width: 34rem; padding: 0 1.5rem; text-align: center; line-height: 1.5; }
+  a { color: #f0c96a; }
+</style>
+</head>
+<body>
+<main>
+  <p id="word">Opening Hoosier Five Fingers…</p>
+</main>
+<script>
+(function () {
+  var word = document.getElementById("word");
+
+  function explain(text) {
+    word.textContent = text + " ";
+    var again = document.createElement("a");
+    /* The game is one directory up: this page lives in /join/. */
+    again.href = "../index.html";
+    again.textContent = "Open the game";
+    word.appendChild(again);
+    word.appendChild(document.createTextNode(" and ask the host for a fresh invitation."));
+  }
+
+  var search = window.location.search || "";
+
+  /* The same tolerance the game applies: a double-escaped address is repaired,
+     never trusted as-is, and never silently answered with a blank screen. */
+  if (search.indexOf("&amp;") >= 0) {
+    search = search.replace(/&amp;/g, "&");
+    if (window.console) { console.log("[mp] /join/ received doubled separators; repaired"); }
+  }
+
+  var invite = "";
+  try { invite = new URLSearchParams(search).get("invite") || ""; } catch (e) {}
+
+  if (!invite) {
+    explain("This link does not carry an invitation.");
+    return;
+  }
+
+  /* One directory up, so /join/index.html never forwards to itself. */
+  var target = new URL("../index.html", window.location.href);
+  target.searchParams.set("transport", "cloud");
+  target.searchParams.set("mp", "join");
+  target.searchParams.set("invite", invite);
+  window.location.replace(target.toString());
+})();
+</script>
+<noscript>
+  <p>Hoosier Five Fingers needs JavaScript to join a room. Open the game and ask the host
+  for a fresh invitation.</p>
+</noscript>
+</body>
+</html>
